@@ -262,7 +262,12 @@ def _google():
     client = getattr(_thread_local, "client", None)
     if client is None:
         from google import genai
-        client = genai.Client(api_key=GEMINI_API_KEY)
+        from google.genai import types
+        # Las versiones nuevas del SDK usan la API v1 por defecto, y ahí no
+        # existen los alias "gemini-flash-latest" / "gemini-flash-lite-latest"
+        # (404 NOT_FOUND). Fijamos v1beta para que funcione con cualquier SDK.
+        client = genai.Client(api_key=GEMINI_API_KEY,
+                              http_options=types.HttpOptions(api_version="v1beta"))
         _thread_local.client = client
     return client
 
