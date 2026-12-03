@@ -135,7 +135,7 @@ export default function Transcript({ segments, currentTime, onSeek, loading }) {
                   )}
                   {seg.metrics?.blocked && (
                     <span className="chip critical">
-                      Silencio {seg.metrics.silence}s
+                      Pausa prolongada {seg.metrics.silence}s
                     </span>
                   )}
                 </span>

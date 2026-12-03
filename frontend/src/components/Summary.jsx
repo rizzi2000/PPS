@@ -6,7 +6,7 @@ export default function Summary({ summary, loading }) {
   if (!summary) {
     return (
       <div className="card">
-        <div className="card-head"><Stethoscope size={16} /><h2>Resumen clínico</h2></div>
+        <div className="card-head"><Stethoscope size={16} /><h2>Resumen orientativo</h2></div>
         <p className="empty">
           {loading ? 'El resumen se genera al final del análisis...' : 'Todavía no hay resumen.'}
         </p>
@@ -22,12 +22,12 @@ export default function Summary({ summary, loading }) {
     <div className="card">
       <div className="card-head">
         <Stethoscope size={16} />
-        <h2>Resumen clínico</h2>
+        <h2>Resumen orientativo</h2>
         <div className="spacer" />
         {/* El color de estado nunca va solo: siempre con ícono y etiqueta. */}
         <span className={`risk ${key}`}>
           <Icon size={13} />
-          Riesgo {summary.riesgo}
+          Riesgo {summary.riesgo} · orientativo
         </span>
       </div>
 

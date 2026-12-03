@@ -137,7 +137,7 @@ export default function MetricsLab({
               <Tile label="Pausa en el turno" value={Math.round(st.avg_pause_ratio * 100)} unit="%"
                     hint="proporción de silencio" />
               <Tile label="Turnos" value={st.turns} hint={`${st.words} palabras`} />
-              <Tile label="Bloqueos" value={m.blocks.length} tone={m.blocks.length ? 'alert' : null}
+              <Tile label="Pausas prolongadas" value={m.blocks.length} tone={m.blocks.length ? 'alert' : null}
                     hint="silencios ≥ 2 s" />
             </div>
           )}
@@ -168,7 +168,7 @@ export default function MetricsLab({
                 <section className="lab-chart">
                   <header>
                     <h3>Sílabas por segundo</h3>
-                    <p>El valor absoluto, sin comparar. Arrastrá la barra de abajo para acotar el tramo</p>
+                    <p>Velocidad de articulación: sílabas por segundo sin contar los silencios. Arrastrá la barra de abajo para acotar el tramo</p>
                   </header>
                   <Trend data={m.data} series={SERIES.rate} duration={duration}
                          currentTime={currentTime} onSeek={(t, d) => listen(d)} highlight={cue} height={210}
@@ -185,8 +185,8 @@ export default function MetricsLab({
                 {m.blocks.length > 0 && (
                   <section className="lab-block">
                     <h3><AlertTriangle size={13} style={{ verticalAlign: -2, marginRight: 6,
-                         color: 'var(--critical)' }} />Bloqueos detectados</h3>
-                    <p className="muted">Silencios de 2 s o más sin que cambie el hablante.</p>
+                         color: 'var(--critical)' }} />Pausas prolongadas identificadas</h3>
+                    <p className="muted">Silencios de 2 s o más sin que cambie el hablante, verificados sobre la señal. Son mediciones, no una evaluación clínica.</p>
                     <ul className="jump-list">
                       {m.blocks.slice(0, 8).map((b) => (
                         <li key={b.start}>
@@ -363,7 +363,7 @@ function CuePanel({
         {cue.gap && <span className="chip warn">Sin transcribir</span>}
         {cue.velLabel && cue.velLabel !== 'Normal' && <span className="chip">{cue.velLabel}</span>}
         {cue.intLabel && cue.intLabel !== 'Normal' && <span className="chip">Intensidad {cue.intLabel.toLowerCase()}</span>}
-        {cue.blocked && <span className="chip critical">Bloqueo {cue.pausa}s</span>}
+        {cue.blocked && <span className="chip critical">Pausa prolongada {cue.pausa}s</span>}
         {cue.emocion && cue.emocion !== 'Neutral' && <span className="chip">{cue.emocion}</span>}
       </div>
 

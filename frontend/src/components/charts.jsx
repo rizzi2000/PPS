@@ -47,7 +47,7 @@ function Tip({ active, payload, series }) {
  * Serie única en el tiempo.
  *
  * `band` marca el rango considerado normal, para que una desviación se lea sin
- * tener que interpretar el número. `blocks` resalta los bloqueos (pausas
+ * tener que interpretar el número. `blocks` resalta las pausas prolongadas (pausas
  * largas), que es el evento que más interesa localizar en una sesión.
  */
 export function Trend({
@@ -100,7 +100,7 @@ export function Trend({
                 fill={`url(#${gid})`} isAnimationActive={false} dot={false}
                 activeDot={{ r: 4, strokeWidth: 2, stroke: 'var(--surface)' }} />
 
-          {/* Bloqueos: pausas largas, marcadas donde ocurren. */}
+          {/* Pausas prolongadas, marcadas donde ocurren. */}
           {blocks.map((b) => (
             <ReferenceLine key={b.t} x={b.t} stroke="var(--critical)" strokeWidth={1.5}
                            strokeDasharray="2 2" />

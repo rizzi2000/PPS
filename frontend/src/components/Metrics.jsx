@@ -41,7 +41,7 @@ export default function Metrics({
                 <Tile label="Habla" value={st.talk_share} unit="%" />
                 <Tile label="Velocidad" value={m.speedSummary} hint={`${st.avg_rate} síl/s`} />
                 <Tile label="Tono" value={st.f0_median || '—'} unit={st.f0_median ? 'Hz' : ''} />
-                <Tile label="Bloqueos" value={m.blocks.length}
+                <Tile label="Pausas largas" value={m.blocks.length}
                       tone={m.blocks.length ? 'alert' : null} />
               </div>
             )}
@@ -57,8 +57,8 @@ export default function Metrics({
               <button className="alert-strip" onClick={onExpand}>
                 <AlertTriangle size={14} />
                 {m.blocks.length === 1
-                  ? '1 bloqueo detectado'
-                  : `${m.blocks.length} bloqueos detectados`}
+                  ? '1 pausa prolongada identificada'
+                  : `${m.blocks.length} pausas prolongadas identificadas`}
                 <span className="muted">· ver dónde</span>
               </button>
             )}
