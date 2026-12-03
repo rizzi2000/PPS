@@ -52,7 +52,10 @@ def _get_encoder():
         )
         print("[DIAR] ECAPA-TDNN cargado.")
     except Exception as e:  # noqa: BLE001
-        print(f"[DIAR] ECAPA no disponible ({type(e).__name__}), uso fallback MFCC.")
+        # El mensaje completo importa: con MFCC dos voces del mismo micrófono
+        # suelen colapsar en un solo hablante, y sin la causa no hay cómo
+        # saber por qué falló la carga (versión de torchaudio, descarga, etc.).
+        print(f"[DIAR] ECAPA no disponible ({type(e).__name__}: {e}), uso fallback MFCC.")
         _encoder_failed = True
         _encoder = None
     return _encoder
